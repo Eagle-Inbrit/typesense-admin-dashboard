@@ -40,8 +40,8 @@ const AddServer = () => {
   } = useForm<CreateTypesenseServerFormFields>({
     defaultValues: {
       host: "localhost",
-      port: 8108,
-      protocol: "http",
+      port: 443,
+      protocol: "https",
     },
     resolver: zodResolver(CreateTypesenseServerSchema),
   });
