@@ -1,38 +1,19 @@
 name: typesense
 services:
-  typesense:
-    container_name: typesense
-    image: typesense/typesense:29.0
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:8108:8108"
-    volumes:
-      - ./data:/data
-    networks:
-      - typesense
-    command:
-      - "--data-dir=/data"
-      - "--api-key=xyz"
-      - "--enable-cors"
 
   dashboard:
     container_name: typesense_dashboard
-    image: ghcr.io/lewynation/typesense-admin-dashboard:latest
+    image: onehaul-typesense-dashboard
     restart: unless-stopped
     ports:
-      - 3000:3000
-    networks:
-      - typesense
+      - ${HOST_PORT:-4000}:${CONTAINER_PORT:-4000}
     environment:
-      - BETTER_AUTH_SECRET=pass-a-secure-secret
-      - BETTER_AUTH_URL=http://localhost:3000
-      - DISABLE_REGISTRATION=false
+      - PORT=${CONTAINER_PORT:-4000}
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-pass-a-secure-secret}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:4000}
+      - DISABLE_REGISTRATION=${DISABLE_REGISTRATION:-false}
     volumes:
       - frontend-data:/app/data
 
 volumes:
   frontend-data:
-
-networks:
-  typesense:
-    external: true
